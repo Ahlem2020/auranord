@@ -1,0 +1,22 @@
+{
+  "product": "Atelier Bow Turban",
+  "assetType": "ecommerce catalog variant photography",
+  "dimensions": "1254x1254",
+  "aspectRatio": "1:1",
+  "altTextTemplate": "Atelier Bow Turban in {color} on an ivory mannequin",
+  "variants": [
+    { "name": "Champagne", "hex": "#CAB58D", "image": "/products/aura-bow-turban/champagne.webp", "master": "/products/aura-bow-turban/champagne.png" },
+    { "name": "Black", "hex": "#24231F", "image": "/products/aura-bow-turban/black.webp", "master": "/products/aura-bow-turban/black.png" },
+    { "name": "Burgundy", "hex": "#742A3A", "image": "/products/aura-bow-turban/burgundy.webp", "master": "/products/aura-bow-turban/burgundy.png" },
+    { "name": "Wine", "hex": "#632637", "image": "/products/aura-bow-turban/wine.webp", "master": "/products/aura-bow-turban/wine.png" },
+    { "name": "Plum", "hex": "#593348", "image": "/products/aura-bow-turban/plum.webp", "master": "/products/aura-bow-turban/plum.png" },
+    { "name": "Cocoa", "hex": "#684738", "image": "/products/aura-bow-turban/cocoa.webp", "master": "/products/aura-bow-turban/cocoa.png" },
+    { "name": "Navy", "hex": "#303B56", "image": "/products/aura-bow-turban/navy.webp", "master": "/products/aura-bow-turban/navy.png" },
+    { "name": "Sage", "hex": "#9AA67B", "image": "/products/aura-bow-turban/sage.webp", "master": "/products/aura-bow-turban/sage.png" },
+    { "name": "Rose", "hex": "#B77F89", "image": "/products/aura-bow-turban/rose.webp", "master": "/products/aura-bow-turban/rose.png" },
+    { "name": "Taupe", "hex": "#907D6C", "image": "/products/aura-bow-turban/taupe.webp", "master": "/products/aura-bow-turban/taupe.png" },
+    { "name": "Mauve", "hex": "#95717D", "image": "/products/aura-bow-turban/mauve.webp", "master": "/products/aura-bow-turban/mauve.png" },
+    { "name": "Ivory", "hex": "#EEE5D6", "image": "/products/aura-bow-turban/ivory.webp", "master": "/products/aura-bow-turban/ivory.png" },
+    { "name": "Espresso", "hex": "#3E2B24", "image": "/products/aura-bow-turban/espresso.webp", "master": "/products/aura-bow-turban/espresso.png" }
+  ]
+}

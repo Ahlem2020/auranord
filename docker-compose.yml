@@ -1,0 +1,12 @@
+services:
+  aura-nord-demo:
+    build: .
+    image: aura-nord-demo:latest
+    container_name: aura-nord-demo
+    restart: unless-stopped
+    ports:
+      - "4173:4173"
+    volumes:
+      # D1 database lives on the host so it survives image rebuilds
+      - ./.wrangler:/app/.wrangler
+      - ./.dev.vars:/app/.dev.vars:ro

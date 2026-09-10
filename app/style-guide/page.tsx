@@ -1,0 +1,27 @@
+import type{Metadata}from"next";import Image from"next/image";import Link from"next/link";import{cookies}from"next/headers";import{StoreHeader}from"../components/store-header";import{StoreFooter}from"../components/store-footer";import{AnimatedLogo}from"../components/animated-logo";import{LANG_COOKIE,pickLang}from"../../lib/i18n";
+export const metadata:Metadata={title:"Scarf styling guide",description:"Hijab and non-hijab styling ideas for every Aura Nord scarf.",alternates:{canonical:"/style-guide"}};
+
+const looks={
+en:[
+{n:"01",title:"The relaxed hijab drape",type:"Hijab",text:"Place one side slightly longer, wrap once with a loose curve beneath the chin, then let the longer end fall over the shoulder. A modal fabric gives soft grip without bulk.",tip:"Best with: Everyday Modal"},
+{n:"02",title:"The silk neck knot",type:"Fashion scarf",text:"Fold the scarf into a long band, circle the neck once and finish with a small off-centre knot. Keep the ends uneven for a modern, effortless line.",tip:"Best with: Silk Scarves"},
+{n:"03",title:"The low pony wrap",type:"Hair styling",text:"Tie around a low ponytail with one simple knot. Let the ends move freely or braid one end into the hair for a stronger editorial finish.",tip:"Best with: Air Chiffon"},
+{n:"04",title:"The modern turban",type:"Turban",text:"Choose the ready pre-tied form for a polished sculpted finish in seconds, or cross a long scarf above the forehead and tuck the ends smoothly at the back.",tip:"Best with: Nord Sage Turban"},
+{n:"05",title:"The open shoulder wrap",type:"Occasion",text:"Drape over both shoulders like a soft stole, then secure one side with a minimal brooch or tuck it beneath a belt for elegant movement.",tip:"Best with: Silk-touch satin"},
+{n:"06",title:"The bag accent",type:"Accessory",text:"Thread a narrow fold through a handle and tie once. It is an easy way to bring colour into a neutral outfit without wearing the scarf directly.",tip:"Best with: Any Aura colour"}
+],
+sv:[
+{n:"01",title:"Den avslappnade hijabdraperingen",type:"Hijab",text:"Lägg ena sidan något längre, svep en gång med en lös kurva under hakan och låt den längre änden falla över axeln. Modal ger mjukt grepp utan volym.",tip:"Bäst med: Everyday Modal"},
+{n:"02",title:"Silkesknuten",type:"Modesjal",text:"Vik sjalen till ett långt band, lägg det ett varv runt halsen och avsluta med en liten sidoknut. Låt ändarna vara olika långa för en modern, självklar linje.",tip:"Bäst med: Silk Scarves"},
+{n:"03",title:"Det låga hästsvanssvepet",type:"Hårstyling",text:"Knyt runt en låg hästsvans med en enkel knut. Låt ändarna röra sig fritt eller fläta in en ände i håret för en starkare editoriell finish.",tip:"Bäst med: Air Chiffon"},
+{n:"04",title:"Den moderna turbanen",type:"Turban",text:"Välj den färdigknutna formen för en polerad, skulpterad finish på några sekunder, eller korsa en lång sjal ovanför pannan och stoppa in ändarna bak.",tip:"Bäst med: Nord Sage Turban"},
+{n:"05",title:"Det öppna axelsvepet",type:"Tillfälle",text:"Drapera över båda axlarna som en mjuk stola och fäst ena sidan med en minimal brosch, eller stoppa den under ett skärp för elegant rörelse.",tip:"Bäst med: Silk-touch satin"},
+{n:"06",title:"Väskaccenten",type:"Accessoar",text:"Trä en smal vikning genom handtaget och knyt en gång. Ett enkelt sätt att ge färg åt en neutral outfit utan att bära sjalen direkt.",tip:"Bäst med: Alla Aura-färger"}
+]};
+
+const copy={
+en:{announce:"One scarf · More ways to wear it",over:"Aura style studio",h1a:"Wrap it.",h1em:"Tie it.",h1b:"Make it yours.",sub:"Hijab and non-hijab styling ideas designed around fabric, movement and personal expression.",careOver:"Scarf care",careH:"Beautiful longer.",silk:"Cool hand wash, never wring, steam lightly from the reverse.",modal:"Use a delicate cycle inside a wash bag and reshape while damp.",chiffon:"Hand wash gently and hang away from direct sun.",cta:"Find your scarf"},
+sv:{announce:"En sjal · Fler sätt att bära den",over:"Aura stilstudio",h1a:"Svep den.",h1em:"Knyt den.",h1b:"Gör den till din.",sub:"Stylingidéer med och utan hijab, designade kring tyg, rörelse och personligt uttryck.",careOver:"Sjalvård",careH:"Vacker längre.",silk:"Kall handtvätt, vrid aldrig ur, ånga lätt från avigsidan.",modal:"Skontvätt i tvättpåse och forma om medan den är fuktig.",chiffon:"Handtvätta varsamt och häng på tork borta från direkt sol.",cta:"Hitta din sjal"}
+};
+
+export default async function StyleGuide(){const lang=pickLang((await cookies()).get(LANG_COOKIE)?.value);const c=copy[lang];return <main className="site-shell aura-site"><div className="announcement">{c.announce}</div><StoreHeader/><section className="guide-hero"><div><p className="overline">{c.over}</p><h1>{c.h1a}<br/><em>{c.h1em}</em><br/>{c.h1b}</h1><p>{c.sub}</p></div><div className="guide-hero-image"><Image src="/editorial-hijab.png" alt="Ivory scarf styled as a modern hijab" width={1122} height={1402} priority sizes="(max-width: 900px) 100vw, 48vw"/><AnimatedLogo/></div></section><section className="guide-grid">{looks[lang].map(look=><article key={look.n}><span>{look.n}</span><small>{look.type}</small><h2>{look.title}</h2><p>{look.text}</p><b>{look.tip}</b></article>)}</section><section className="guide-care"><p className="overline">{c.careOver}</p><h2>{c.careH}</h2><div><p><b>{lang==="sv"?"Silke":"Silk"}</b>{c.silk}</p><p><b>Modal</b>{c.modal}</p><p><b>{lang==="sv"?"Chiffong":"Chiffon"}</b>{c.chiffon}</p></div><Link className="aura-button dark" href="/shop">{c.cta}</Link></section><StoreFooter/></main>}

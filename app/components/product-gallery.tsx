@@ -1,0 +1,5 @@
+"use client";
+import Image from"next/image";
+import{useState}from"react";
+const passthroughImageLoader=({src}:{src:string})=>src;
+export function ProductGallery({images,name,id}:{images:string[];name:string;id:string}){const[active,setActive]=useState(0);const[origin,setOrigin]=useState("50% 50%");return <div className="product-gallery"><div className="gallery-main" onMouseMove={e=>{const r=e.currentTarget.getBoundingClientRect();setOrigin(`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`)}}><Image loader={passthroughImageLoader} src={images[active]} alt={`${name} view ${active+1}`} width={1254} height={1254} sizes="(max-width: 900px) 100vw, 50vw" style={{transformOrigin:origin}}/><span className="detail-index">{id}</span><span className="zoom-hint">Move to zoom +</span></div><div className="gallery-thumbs">{images.map((image,i)=><button key={image+i} className={active===i?"active":""} onClick={()=>setActive(i)} aria-label={`View product image ${i+1}`}><Image loader={passthroughImageLoader} src={image} alt="" width={418} height={418} sizes="(max-width: 900px) 33vw, 16vw"/></button>)}</div></div>}

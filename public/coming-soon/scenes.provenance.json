@@ -1,0 +1,18 @@
+{
+  "method": "Built-in imagegen",
+  "purpose": "Original editorial concept artwork for inclusive scarf and turban styling; no depicted person's religion is asserted.",
+  "assets": {
+    "library-navy.jpg": {
+      "source": "/home/ahlem/.codex/generated_images/01a081a6-8336-7bb3-9357-7572c65c96ca/exec-cb073d1e-4a2d-4d39-853a-ce6d771102e9.png",
+      "product": "Atelier Bow Turban",
+      "color": "Navy",
+      "prompt": "Use the provided cafe image as a visual style reference only. Create an original cinematic library editorial with an adult East Asian woman wearing a navy ready-to-wear Atelier Bow Turban with a clear asymmetric bow, gathered folds, full hair coverage, warm ivory tailoring, late-afternoon light, and quiet space at lower left for website copy. Avoid text, logos, collage, generic headwraps, and loose tails."
+    },
+    "veranda-cocoa.jpg": {
+      "source": "/home/ahlem/.codex/generated_images/01a081a6-8336-7bb3-9357-7572c65c96ca/exec-84605dd2-d55a-4e0e-aff9-ac7fa7eb794a.png",
+      "product": "Atelier Bow Turban",
+      "color": "Cocoa",
+      "prompt": "Use the provided cafe image as a visual style reference only. Create an original cinematic coastal veranda editorial with an adult South Asian woman wearing a cocoa ready-to-wear Atelier Bow Turban with a clear sculptural side bow, gathered folds, full hair coverage, champagne and cocoa tailoring, golden Mediterranean light, and quiet space at lower left for website copy. Avoid text, logos, collage, generic headwraps, and loose tails."
+    }
+  }
+}

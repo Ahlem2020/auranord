@@ -1,0 +1,1 @@
+ALTER TABLE `product_overrides` ADD `variants_json` text DEFAULT '[]' NOT NULL;

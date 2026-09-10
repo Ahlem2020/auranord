@@ -1,0 +1,12 @@
+# Copy this file to .dev.vars for local development. Never commit real values.
+ADMIN_EMAILS=admin@example.com
+# Hostname the admin dashboard answers on, e.g. dash.auranord.se. Leave empty
+# to serve /admin from the same host as the shop, which is what local dev does.
+ADMIN_HOST=
+MAIL_WEBHOOK_URL=
+MAIL_WEBHOOK_TOKEN=
+MAIL_FROM=Aura Nord <noreply@auranord.se>
+OPENROUTER_API_KEY=
+OPENROUTER_IMAGE_MODEL=openai/gpt-5-image
+OPENROUTER_VISION_MODEL=anthropic/claude-sonnet-5
+RESEND_WEBHOOK_SECRET=
