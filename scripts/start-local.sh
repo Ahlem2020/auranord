@@ -8,9 +8,23 @@ wrangler_args=(
   --persist-to "${PERSIST_TO:-${project_root}/.wrangler/state}"
 )
 
-if [[ -f "${project_root}/.dev.vars" ]]; then
-  wrangler_args+=(--env-file "${project_root}/.dev.vars")
+# Values come from .dev.vars (Wrangler's default) or .env, whichever exists.
+# Both are passed explicitly because Wrangler otherwise resolves its implicit env
+# file next to the config file in dist/server/, where no secrets live.
+loaded_env=0
+for candidate in "${project_root}/.dev.vars" "${project_root}/.env"; do
+  if [[ -f "${candidate}" ]]; then
+    wrangler_args+=(--env-file "${candidate}")
+    loaded_env=1
+    break
+  fi
+done
+unset candidate
+
+if [[ "${loaded_env}" -eq 0 ]]; then
+  echo "warning: no .env or .dev.vars found in ${project_root} — starting without secrets" >&2
 fi
+unset loaded_env
 
 # PaaS hosts (Hostinger, Railway, Render) assign a port at runtime and route to
 # 0.0.0.0, so honour HOST/PORT unless the caller passed them explicitly.
