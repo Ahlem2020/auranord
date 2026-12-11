@@ -28,4 +28,5 @@ COPY . .
 EXPOSE 4173
 
 # .wrangler (D1 data) and .dev.vars are mounted at run time, not baked in
-CMD ["npm", "run", "start", "--", "--ip", "0.0.0.0", "--port", "4173"]
+ENV PORT=4173 HOST=0.0.0.0
+CMD ["npm", "run", "start"]

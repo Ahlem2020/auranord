@@ -1,5 +1,8 @@
 # Copy this file to .dev.vars for local development. Never commit real values.
 ADMIN_EMAILS=admin@example.com
+# Absolute https origin used for canonical, Open Graph and Twitter URLs. Set this
+# to the domain the app is served from; it falls back to https://auranord.se.
+SITE_URL=
 # Hostname the admin dashboard answers on, e.g. dash.auranord.se. Leave empty
 # to serve /admin from the same host as the shop, which is what local dev does.
 ADMIN_HOST=
