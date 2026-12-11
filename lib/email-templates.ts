@@ -40,6 +40,7 @@ function shell(
   heading: string,
   body: string,
   footerExtra = "",
+  showStoreLinks = true,
 ) {
   const site = escapeHtml(siteUrl);
   const link = (path: string, label: string) =>
@@ -55,7 +56,7 @@ function shell(
     `<h1 style="${HEADING}">${heading}</h1>${body}` +
     `<div style="${FOOTER}">` +
     `<p style="margin:0 0 8px">Aura Nord · Scarves, hijabs and turbans for every way you wear them.</p>` +
-    `<p style="margin:0 0 8px">${link("/shop", "Shop")} · ${link("/our-story", "Our story")} · ${link("/track-order", "Track an order")}</p>` +
+    (showStoreLinks ? `<p style="margin:0 0 8px">${link("/shop", "Shop")} · ${link("/our-story", "Our story")} · ${link("/track-order", "Track an order")}</p>` : "") +
     footerExtra +
     `</div></div></div>`
   );
@@ -171,13 +172,16 @@ export function forwardedInboundEmail(
   );
 }
 
-export function newsletterWelcomeEmail(siteUrl: string) {
+export function newsletterWelcomeEmail(siteUrl: string, unsubscribeUrl = "") {
   return shell(
     siteUrl,
-    "You'll hear from us when a new piece arrives.",
-    "You're on the private list.",
-    `<p style="${TEXT}">Thank you for joining. You'll hear from us when a new piece arrives — never more often than it deserves.</p>` +
-      button(`${siteUrl}/shop`, "Browse the collection"),
+    "Your place on the Aura Nord waitlist is saved.",
+    "You're on the waitlist.",
+    `<p style="${TEXT}">Thank you for joining the Aura Nord waitlist. Your place is saved. We'll email you when our first collection is ready to discover.</p>` +
+      button(siteUrl, "Return to Aura Nord") +
+      (unsubscribeUrl ? `<p style="${TEXT}"><a href="${escapeHtml(unsubscribeUrl)}" style="color:inherit">Unsubscribe from the waitlist</a> whenever you like.</p>` : ""),
+    "",
+    false,
   );
 }
 

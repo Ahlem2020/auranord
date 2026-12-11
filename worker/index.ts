@@ -1,6 +1,7 @@
 /** Cloudflare Worker entry point for the vinext-starter template. */
 import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } from "vinext/server/image-optimization";
 import handler from "vinext/server/app-router-entry";
+import { runSocial, type MarketingEnv } from "../lib/facebook";
 
 interface Env {
   ASSETS: Fetcher;
@@ -19,15 +20,13 @@ interface ExecutionContext {
   passThroughOnException(): void;
 }
 
-// Image security config. SVG sources with .svg extension auto-skip the
-// optimization endpoint on the client side (served directly, no proxy).
-// To route SVGs through the optimizer (with security headers), set
-// dangerouslyAllowSVG: true in next.config.js and uncomment below:
-// const imageConfig: ImageConfig = { dangerouslyAllowSVG: true };
 
 const GOOGLE_SITE_VERIFICATION = "googleffe91514ee2b5c6f.html";
 
 const worker = {
+  async scheduled(_event: ScheduledController, env: Env, ctx: ExecutionContext) {
+    ctx.waitUntil(runSocial(env as unknown as MarketingEnv));
+  },
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
@@ -42,10 +41,7 @@ const worker = {
       }, allowedWidths);
     }
 
-    // Search Console's HTML-file verification has to answer 200 at exactly the
-    // path Google was given. Both the asset layer and the app router treat
-    // ".html" as an extension and redirect to the clean URL, so this one file is
-    // answered here, ahead of both.
+
     if (url.pathname === `/${GOOGLE_SITE_VERIFICATION}`) {
       return new Response(`google-site-verification: ${GOOGLE_SITE_VERIFICATION}`, {
         headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=3600" },

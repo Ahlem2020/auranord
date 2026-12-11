@@ -36,21 +36,28 @@ export async function POST(request: Request) {
   }
 
   const db = await database();
+  const token = crypto.randomUUID().replace(/-/g, "");
   const result = await db
     .prepare(
-      "INSERT OR IGNORE INTO subscribers(email,created_at,unsubscribe_token) VALUES(?,?,?)",
+      "INSERT INTO subscribers(email,created_at,unsubscribe_token) VALUES(?,?,?) ON CONFLICT(email) DO UPDATE SET unsubscribed_at=NULL, unsubscribe_token=excluded.unsubscribe_token, created_at=excluded.created_at WHERE subscribers.unsubscribed_at IS NOT NULL",
     )
-    .bind(email, new Date().toISOString(), crypto.randomUUID().replace(/-/g, ""))
+    .bind(email, new Date().toISOString(), token)
     .run();
   const isNewSubscriber = Number(result.meta?.changes ?? 0) > 0;
 
+  let confirmationSent = false;
   if (isNewSubscriber) {
     try {
-      await queueEmail(
+      const delivery = await queueEmail(
         email,
         "Welcome to Aura Nord",
-        newsletterWelcomeEmail(requestOrigin(request)),
+        newsletterWelcomeEmail(requestOrigin(request), `${requestOrigin(request)}/unsubscribe?token=${token}`),
+        {
+          "List-Unsubscribe": `<${requestOrigin(request)}/api/newsletter/unsubscribe?token=${token}>`,
+          "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+        },
       );
+      confirmationSent = delivery.delivered;
     } catch (error) {
       console.error(
         "Newsletter welcome delivery failed after the subscription was stored",
@@ -59,8 +66,13 @@ export async function POST(request: Request) {
     }
   }
 
+  if (!isNewSubscriber) {
+    const previous = await db.prepare("SELECT status FROM mail_outbox WHERE to_email=? AND subject='Welcome to Aura Nord' ORDER BY id DESC LIMIT 1").bind(email).first<{ status: string }>();
+    confirmationSent = previous?.status === 'sent';
+  }
+
   return NextResponse.json(
-    { ok: true, subscribed: true, isNewSubscriber },
+    { ok: true, subscribed: true, isNewSubscriber, confirmationSent },
     { headers: { "Cache-Control": "no-store" } },
   );
 }

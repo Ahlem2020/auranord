@@ -1,0 +1,16 @@
+{
+  "mode": "Built-in image_gen; original vector logo composited using sharp",
+  "logoSource": "app/components/animated-logo.tsx",
+  "jobs": [
+    {
+      "name": "11-hero-neck-wrap",
+      "ref": "maarketing/images/09-gathered-turban-neck-wrap-v2.png",
+      "prompt": "Create a premium Facebook fashion ad portrait 4:5, cinematic golden-hour editorial photography matching Aura Nord website hero: Tuscan hillside stone terrace, olive groves, distant layered hills, quiet intimate luxurious everyday scene, warm amber sunlight and deep atmospheric shadow, realistic film texture. No graphic panels or curves. Full bleed photographic scene. Preserve woman identity and product from provided model reference poster but change scene, pose and framing to natural waist-up lifestyle. Keep product sharp and visible. Leave upper left 25% relatively dark and EMPTY for original vector logo to be added later. DO NOT DRAW ANY LOGO, EMBLEM, MONOGRAM OR BRAND NAME. Lower left elegant ivory serif headline \"A softer way\\nto be you.\" then small \"Coming soon · auranord.se\". Keep text clear with generous safe margins. Reference is same dark-skinned adult woman, same greige symmetric V-gathered turban AND matching full neck wrap with short end at left shoulder. Preserve both garment parts, color and fine jersey fabric, no bow or projecting front knot. She wears ivory linen jacket, stands beside an old stone balustrade looking softly toward distant hills, hands relaxed at waist, medium portrait. Olive tree branches at frame edge. Product unchanged, no bare neck."
+    },
+    {
+      "name": "12-hero-chocolate-bow",
+      "ref": "maarketing/images/08-bow-human-model-preview.png",
+      "prompt": "Create a premium Facebook fashion ad portrait 4:5, cinematic golden-hour editorial photography matching Aura Nord website hero: Tuscan hillside stone terrace, olive groves, distant layered hills, quiet intimate luxurious everyday scene, warm amber sunlight and deep atmospheric shadow, realistic film texture. No graphic panels or curves. Full bleed photographic scene. Preserve woman identity and product from provided model reference poster but change scene, pose and framing to natural waist-up lifestyle. Keep product sharp and visible. Leave upper left 25% relatively dark and EMPTY for original vector logo to be added later. DO NOT DRAW ANY LOGO, EMBLEM, MONOGRAM OR BRAND NAME. Lower left elegant ivory serif headline \"A softer way\\nto be you.\" then small \"Coming soon · auranord.se\". Keep text clear with generous safe margins. Reference is same olive-skinned adult woman and same dark chocolate bow turban, preserve asymmetrical two loops, central tie, long pointed stitched tail at viewer-left and gathered cap, exact brown color and fabric. She wears chocolate tailored jacket and cream blouse, sitting naturally at a stone villa terrace table with a small porcelain tea cup, looking toward afternoon light. Medium waist-up fashion portrait, climbing greenery and warm stone facade, hills in distance. Do not modify turban construction."
+    }
+  ]
+}

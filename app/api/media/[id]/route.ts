@@ -1,4 +1,5 @@
 import { database } from "../../../../lib/store-db";
+import { readMedia } from "../../../../lib/facebook";
 
 export async function GET(
   _request: Request,
@@ -9,22 +10,17 @@ export async function GET(
     return Response.json({ error: "Not found" }, { status: 404 });
   }
 
-  const db = await database();
-  let row: { mime: string; data: ArrayBuffer | number[] } | null = null;
+  let media: Awaited<ReturnType<typeof readMedia>> = null;
   try {
-    row = (await db
-      .prepare("SELECT mime,data FROM media WHERE id=? LIMIT 1")
-      .bind(id)
-      .first()) as { mime: string; data: ArrayBuffer | number[] } | null;
+    media = await readMedia(await database(), id);
   } catch {
-    row = null;
+    media = null;
   }
-  if (!row) return Response.json({ error: "Not found" }, { status: 404 });
+  if (!media) return Response.json({ error: "Not found" }, { status: 404 });
 
-  const body = Array.isArray(row.data) ? new Uint8Array(row.data) : row.data;
-  return new Response(body, {
+  return new Response(media.bytes, {
     headers: {
-      "Content-Type": row.mime,
+      "Content-Type": media.mime,
       "Cache-Control": "public, max-age=31536000, immutable",
     },
   });

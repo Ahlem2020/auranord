@@ -6,8 +6,8 @@ type Tab = { id: string; label: string; badge?: number; panel: ReactNode };
 
 // Every panel stays mounted and is hidden rather than unmounted, so switching
 // tabs never discards a half-typed form.
-export function AdminTabs({ tabs }: { tabs: Tab[] }) {
-  const [active, setActive] = useState(tabs[0]?.id ?? "");
+export function AdminTabs({ tabs, initial }: { tabs: Tab[]; initial?: string }) {
+  const [active, setActive] = useState(initial ?? tabs[0]?.id ?? "");
 
   return (
     <>

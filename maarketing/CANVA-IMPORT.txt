@@ -1,0 +1,20 @@
+Canva transfer status: not uploaded. Account connection is required.
+
+All 11 saved campaign images are included in all-generated-posters.zip.
+Extract the ZIP before importing the PNG files into Canva.
+Each image is a flattened poster: its text is part of the bitmap, not separately editable Canva text.
+
+CURRENT PRODUCT-REFERENCE HUMAN-MODEL PREVIEWS
+04: dusty rose crossover turban
+07: grey instant hijab, different human model
+08: chocolate bow turban, human model
+09-gathered-turban-neck-wrap-v2: pale gathered V-front turban with matching neck wrap, human model; current corrected version
+10: pale front-knot turban, human model
+
+EARLIER / SUPERSEDED — INCLUDED FOR COMPLETENESS
+01–02: invented sage/navy product styling, superseded by actual product references
+03: grey reference turban, but contains an unapproved AN monogram; do not publish
+09-gathered-turban-preview: missing neck wrap; superseded by 09-gathered-turban-neck-wrap-v2
+05–06: original-model/mannequin direction, superseded by 07–08
+
+All images are AI-generated or AI-edited previews. Exact physical-product identity has not been certified.

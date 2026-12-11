@@ -103,7 +103,10 @@ async function deliverOutboxEmail(
   }
 
   const endpoint = env.MAIL_WEBHOOK_URL;
-  if (!endpoint) return { delivered: false, queued: true };
+  if (!endpoint) {
+    await markOutboxFailed(outboxId, 'Mail delivery is not configured: set MAIL_WEBHOOK_URL and MAIL_WEBHOOK_TOKEN.');
+    return { delivered: false, queued: true };
+  }
 
   const headers: Record<string, string> = {
     "content-type": "application/json",
@@ -116,6 +119,7 @@ async function deliverOutboxEmail(
   try {
     response = await fetch(endpoint, {
       method: "POST",
+      signal: AbortSignal.timeout(15_000),
       headers,
       body: JSON.stringify({
         from: fromOverride || env.MAIL_FROM || "Aura Nord <onboarding@resend.dev>",
@@ -547,10 +551,39 @@ export async function getSubscriberCounts(): Promise<SubscriberCounts> {
   return { active: Number(row?.active ?? 0), unsubscribed: Number(row?.gone ?? 0) };
 }
 
-export async function getCampaigns(): Promise<Campaign[]> {
+export type WaitlistMember = {
+  email: string;
+  created_at: string;
+  unsubscribed_at: string | null;
+  confirmation_status: string | null;
+  confirmation_error: string | null;
+};
+
+export const MARKETING_PAGE_SIZE = 25;
+
+export async function getWaitlistMembers(page = 1): Promise<WaitlistMember[]> {
+  const db = await database();
+  const rows = await db.prepare(`SELECT s.email,s.created_at,s.unsubscribed_at,
+    m.status confirmation_status,m.last_error confirmation_error
+    FROM subscribers s LEFT JOIN mail_outbox m ON m.id=(
+      SELECT id FROM mail_outbox WHERE to_email=s.email AND subject='Welcome to Aura Nord' ORDER BY id DESC LIMIT 1
+    ) ORDER BY s.created_at DESC,s.email LIMIT ? OFFSET ?`).bind(MARKETING_PAGE_SIZE, (page - 1) * MARKETING_PAGE_SIZE).all<WaitlistMember>();
+  return rows.results;
+}
+
+export async function getCampaignTotals(): Promise<{ total: number; delivered: number; failed: number }> {
+  const db = await database();
+  const row = await db
+    .prepare("SELECT COUNT(*) total, COALESCE(SUM(sent_count),0) delivered, COALESCE(SUM(failed_count),0) failed FROM campaigns")
+    .first<{ total: number; delivered: number; failed: number }>();
+  return { total: Number(row?.total ?? 0), delivered: Number(row?.delivered ?? 0), failed: Number(row?.failed ?? 0) };
+}
+
+export async function getCampaigns(page = 1): Promise<Campaign[]> {
   const db = await database();
   const rows = await db
-    .prepare("SELECT * FROM campaigns ORDER BY created_at DESC LIMIT 100")
+    .prepare("SELECT * FROM campaigns ORDER BY created_at DESC LIMIT ? OFFSET ?")
+    .bind(MARKETING_PAGE_SIZE, (page - 1) * MARKETING_PAGE_SIZE)
     .all();
   return (
     rows.results as unknown as Record<string, unknown>[]
@@ -680,6 +713,8 @@ export async function getMailRecipients(): Promise<MailRecipient[]> {
          SELECT c.email email, c.name name, 0 orders FROM customers c
          UNION ALL
          SELECT o.customer_email email, o.customer_name name, 1 orders FROM orders o
+         UNION ALL
+         SELECT s.email email, NULL name, 0 orders FROM subscribers s WHERE s.unsubscribed_at IS NULL
        ) GROUP BY lower(email) ORDER BY name IS NULL, name, email LIMIT 500`,
     )
     .all();

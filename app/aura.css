@@ -115,6 +115,17 @@ a.admin-row-action::after{content:"";position:absolute;inset:0;z-index:1}
 .admin-retry .admin-secondary{padding:9px 11px}
 .admin-retry small{color:#8c3b33;font-size:8px}
 .campaign-columns{grid-template-columns:2fr 1fr .8fr .6fr 1.2fr}
+.waitlist-columns{grid-template-columns:1.6fr .6fr .7fr 1.3fr;min-width:680px}
+.waitlist-columns strong{overflow-wrap:anywhere}
+.waitlist-columns .admin-retry{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.waitlist-columns .admin-retry small{flex-basis:100%}
+.admin-pager{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #e1ddd5;margin-top:4px;padding-top:16px;font-size:8px;text-transform:uppercase;letter-spacing:.12em;color:#777}
+.admin-pager b{color:#222;font-weight:500}
+.admin-pager div{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.admin-pager a,.admin-pager div>span{border:1px solid #cfcac0;padding:9px 12px;color:#22231f}
+.admin-pager a:hover{background:#1e201b;border-color:#1e201b;color:#f4f1e9}
+.admin-pager div>span{opacity:.4}
+.admin-pager em{font-style:normal;padding:0 8px}
 .campaign-form{display:grid;gap:12px}
 .campaign-form .admin-full{grid-column:1/-1}
 .campaign-sent{background:#eef0e8;border:1px solid #8b927d;color:#47513c;padding:12px 14px;font-size:10px;margin:0}

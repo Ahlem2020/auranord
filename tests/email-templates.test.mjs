@@ -52,7 +52,10 @@ test("a hostile display name cannot inject markup into the welcome email", () =>
 
 test("the welcome email links to the site it was sent from", () => {
   assert.ok(welcomeEmail("Aura", "https://auranord.se").includes("https://auranord.se/shop"));
-  assert.ok(newsletterWelcomeEmail("https://auranord.se").includes("https://auranord.se/shop"));
+  const welcome = newsletterWelcomeEmail("https://auranord.se", "https://auranord.se/unsubscribe?token=abc");
+  assert.ok(welcome.includes("You're on the waitlist."));
+  assert.ok(welcome.includes("https://auranord.se/unsubscribe?token=abc"));
+  assert.ok(!welcome.includes('href="https://auranord.se/shop"'));
 });
 
 test("the reset email carries the token link and states the expiry", () => {

@@ -1,0 +1,23 @@
+{
+  "mode": "Built-in image_gen",
+  "jobs": [
+    {
+      "file": "01-scarf",
+      "prompt": "Use case: ads-marketing. Create one finished square Facebook feed image, 1080x1080 or higher square resolution, for Swedish fashion brand Aura Nord. Premium Scandinavian fashion editorial, warm ivory #fbf9f4, cream #f5f1e9, charcoal #292621 and restrained antique gold #a87c49. Beautiful photographic texture, restrained elegant serif headlines reminiscent of Italiana and clean sans serif small text. Large readable text, generous 8% safe margins. No discounts, price, shipping promises, invented certifications, extra text, watermark, or invented logo symbol. Render all specified text exactly. Reference image: supplied taupe scarf is the product appearance reference; preserve its color, fine woven texture and fringed edges. Create an elevated still life of this scarf loosely draped over a pale travertine plinth, side sunlight, softly sculpted folds, subtle shadow, warm ivory architectural backdrop. Scarf fills lower two thirds, upper third quiet for typography. Top small wordmark \"AURA NORD\". Large headline \"Din stil. Ditt sätt.\" Beneath in small text \"Sjalar för din vardag\". Bottom small \"auranord.se\". Keep composition sophisticated and tactile.",
+      "refs": [
+        "/home/ahlem/Downloads/Aura-Nord-Ecommerce-Source/Aura-Nord-Ecommerce/public/product-taupe-modal.png"
+      ]
+    },
+    {
+      "file": "02-turban",
+      "prompt": "Use case: ads-marketing. Create one finished square Facebook feed image, 1080x1080 or higher square resolution, for Swedish fashion brand Aura Nord. Premium Scandinavian fashion editorial, warm ivory #fbf9f4, cream #f5f1e9, charcoal #292621 and restrained antique gold #a87c49. Beautiful photographic texture, restrained elegant serif headlines reminiscent of Italiana and clean sans serif small text. Large readable text, generous 8% safe margins. No discounts, price, shipping promises, invented certifications, extra text, watermark, or invented logo symbol. Render all specified text exactly. Reference image: supplied champagne bow turban on mannequin is a product reference. Preserve the exact turban silhouette, champagne color, layered folds and refined side bow. Create a luxurious product campaign composition with that turban and warm ivory featureless mannequin, fully visible, occupying right 60% of canvas on an ivory stone surface with warm softly lit background. Left has beautiful negative space and elegantly arranged headline. Top left small wordmark \"AURA NORD\". Left large headline on three lines \"En detalj.\\nHela känslan.\" Bottom left small \"Upptäck våra turbaner\". Bottom small \"auranord.se\". Do not add jewelry or change the product.",
+      "refs": [
+        "/home/ahlem/Downloads/Aura-Nord-Ecommerce-Source/Aura-Nord-Ecommerce/public/products/aura-bow-turban/champagne.webp"
+      ]
+    },
+    {
+      "file": "03-brand",
+      "prompt": "Use case: ads-marketing. Create one finished square Facebook feed image, 1080x1080 or higher square resolution, for Swedish fashion brand Aura Nord. Premium Scandinavian fashion editorial, warm ivory #fbf9f4, cream #f5f1e9, charcoal #292621 and restrained antique gold #a87c49. Beautiful photographic texture, restrained elegant serif headlines reminiscent of Italiana and clean sans serif small text. Large readable text, generous 8% safe margins. No discounts, price, shipping promises, invented certifications, extra text, watermark, or invented logo symbol. Render all specified text exactly. Create a fashion brand introduction as a close photographic still life of flowing textiles in ivory, champagne and taupe, gentle overlapping sculptural folds across lower half and right edge, soft morning light, luxurious tactile fine weave, plenty of untextured warm ivory negative space at top and left. No product packaging, no people, no props. Top small widely spaced wordmark \"AURA NORD\". Main large editorial headline on two lines \"Bär det\\npå ditt sätt.\" Supporting small line \"Sjalar · Hijaber · Turbaner\". Bottom small \"Upptäck Aura Nord\" then \"auranord.se\". Clearly legible dark charcoal typography; a quiet beautiful magazine campaign, not a collage or mockup."
+    }
+  ]
+}
